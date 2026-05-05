@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — IS & Supply Chain Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --ink: #1a1814;
+      --accent: #c84b2f;
+      --accent2: #2f6bc8;
+      --muted: #7a7570;
+      --card: #edeae3;
+      --border: #d4cfc6;
+      --mono: 'DM Mono', monospace;
+      --serif: 'DM Serif Display', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245,242,236,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--muted);
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      gap: 4rem;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 45%; height: 100%;
+      background: var(--card);
+      z-index: 0;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 36ch;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--ink); color: var(--bg); }
+    .btn-filled { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-filled:hover { background: var(--ink); border-color: var(--ink); }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      color: var(--accent);
+      line-height: 1;
+      min-width: 4ch;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .stat-label strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.95rem; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 4rem; }
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--card); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+      border: 1.5px solid var(--border);
+    }
+    .skill-block {
+      background: var(--bg);
+      padding: 2rem;
+      transition: background 0.2s;
+    }
+    .skill-block:hover { background: var(--ink); color: var(--bg); }
+    .skill-block:hover .skill-icon { color: var(--accent); }
+    .skill-block:hover .skill-desc { color: #aaa; }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+    .skill-name { font-weight: 500; margin-bottom: 0.5rem; font-size: 1rem; }
+    .skill-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .skill-block:hover .tag { border-color: #555; color: #aaa; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+    .projects-list { display: flex; flex-direction: column; gap: 0; }
+    .project-item {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      align-items: center;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+      gap: 2rem;
+    }
+    .project-item:first-child { border-top: 1px solid var(--border); }
+    .project-item:hover .project-title { color: var(--accent); }
+    .project-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .project-title { font-family: var(--serif); font-size: 1.6rem; margin-bottom: 0.5rem; transition: color 0.2s; }
+    .project-desc { font-size: 0.88rem; color: var(--muted); max-width: 55ch; }
+    .project-meta { text-align: right; }
+    .project-tech {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+    }
+    .arrow-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--accent);
+    }
+    .arrow-link::after { content: '→'; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--card); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:first-child { border-top: 1px solid var(--border); }
+    .timeline-date {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 0.25rem;
+      line-height: 1.6;
+    }
+    .timeline-role { font-weight: 500; font-size: 1.05rem; margin-bottom: 0.2rem; }
+    .timeline-company { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .timeline-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── GITHUB STRIP ── */
+    #github {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .github-text .section-tag { color: var(--accent); }
+    .github-text .section-title { color: var(--bg); margin-bottom: 1rem; }
+    .github-desc { color: #aaa; font-size: 0.9rem; max-width: 40ch; }
+    .github-link {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 1rem 2.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .github-link:hover { background: var(--accent2); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+      letter-spacing: 0.05em;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+    .contact-link .cl-icon { font-size: 1.1rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1.2rem;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--accent); }
+    .contact-form textarea { height: 130px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+      .hero::before { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .project-item { grid-template-columns: 1fr; }
+      .project-meta { text-align: left; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      #github { padding: 3rem 1.5rem; flex-direction: column; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">YourName.dev</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text fade-up">
+    <p class="hero-tag">Information Systems & Supply Chain</p>
+    <h1 class="hero-name">Your <em>Name</em><br/>Here.</h1>
+    <p class="hero-subtitle">
+      I connect data, systems, and logistics to build smarter supply chains and leaner operations.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-filled">View Projects</a>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-up" style="transition-delay:0.15s">
+    <div class="stat-card">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">
+        <strong>Years of Experience</strong>
+        IS & Supply Chain Management
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">12</div>
+      <div class="stat-label">
+        <strong>Projects Completed</strong>
+        ERP, analytics & process optimisation
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">
+        <strong>Technologies</strong>
+        SAP · Python · SQL · Power BI · Excel
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-tag fade-up">What I Work With</p>
+  <h2 class="section-title fade-up">Core Skills &amp;<br/>Competencies</h2>
+  <div class="skills-grid">
+
+    <div class="skill-block fade-up">
+      <div class="skill-icon">📦</div>
+      <div class="skill-name">Supply Chain Management</div>
+      <div class="skill-desc">End-to-end supply chain design, demand forecasting, inventory optimisation, and supplier relationship management.</div>
+      <div class="skill-tags">
+        <span class="tag">Logistics</span>
+        <span class="tag">Procurement</span>
+        <span class="tag">Demand Planning</span>
+      </div>
+    </div>
+
+    <div class="skill-block fade-up" style="transition-delay:0.05s">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">ERP Systems</div>
+      <div class="skill-desc">Configuration and use of enterprise systems for inventory, procurement, and order management workflows.</div>
+      <div class="skill-tags">
+        <span class="tag">SAP</span>
+        <span class="tag">Oracle</span>
+        <span class="tag">NetSuite</span>
+      </div>
+    </div>
+
+    <div class="skill-block fade-up" style="transition-delay:0.1s">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Data Analysis & BI</div>
+      <div class="skill-desc">Building dashboards, reports, and KPI frameworks that translate raw operations data into actionable insight.</div>
+      <div class="skill-tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Excel</span>
+      </div>
+    </div>
+
+    <div class="skill-block fade-up" style="transition-delay:0.15s">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python Scripting</div>
+      <div class="skill-desc">Automating data pipelines, cleaning datasets, and building inventory models using pandas, NumPy, and matplotlib.</div>
+      <div class="skill-tags">
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="skill-block fade-up" style="transition-delay:0.2s">
+      <div class="skill-icon">🔄</div>
+      <div class="skill-name">Process Improvement</div>
+      <div class="skill-desc">Mapping and re-engineering business processes with Lean and Six Sigma principles to eliminate waste.</div>
+      <div class="skill-tags">
+        <span class="tag">Lean</span>
+        <span class="tag">Six Sigma</span>
+        <span class="tag">BPMN</span>
+      </div>
+    </div>
+
+    <div class="skill-block fade-up" style="transition-delay:0.25s">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Systems Analysis</div>
+      <div class="skill-desc">Requirements gathering, system design, and IS project delivery using structured methodologies and stakeholder engagement.</div>
+      <div class="skill-tags">
+        <span class="tag">UML</span>
+        <span class="tag">Agile</span>
+        <span class="tag">Waterfall</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-tag fade-up">Selected Work</p>
+  <h2 class="section-title fade-up">Projects</h2>
+  <div class="projects-list">
+
+    <div class="project-item fade-up">
+      <div>
+        <p class="project-num">01</p>
+        <h3 class="project-title">Inventory Optimisation Dashboard</h3>
+        <p class="project-desc">Built a real-time Power BI dashboard connected to SAP that reduced overstock by 22% through dynamic reorder point modelling.</p>
+      </div>
+      <div class="project-meta">
+        <p class="project-tech">Power BI · SAP · SQL</p>
+        <a href="https://github.com/yourusername/project-1" target="_blank" class="arrow-link">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-item fade-up">
+      <div>
+        <p class="project-num">02</p>
+        <h3 class="project-title">Supplier Lead Time Forecasting</h3>
+        <p class="project-desc">Python model using historical PO data to forecast supplier lead times, integrated into procurement planning workflows.</p>
+      </div>
+      <div class="project-meta">
+        <p class="project-tech">Python · Pandas · Excel</p>
+        <a href="https://github.com/yourusername/project-2" target="_blank" class="arrow-link">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-item fade-up">
+      <div>
+        <p class="project-num">03</p>
+        <h3 class="project-title">ERP Implementation Analysis</h3>
+        <p class="project-desc">Case study and process mapping for a mid-size retailer migrating from legacy systems to a cloud-based ERP, identifying critical integration gaps.</p>
+      </div>
+      <div class="project-meta">
+        <p class="project-tech">BPMN · Visio · Research</p>
+        <a href="https://github.com/yourusername/project-3" target="_blank" class="arrow-link">View on GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-tag fade-up">Career History</p>
+  <h2 class="section-title fade-up">Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-date">Jan 2023 — Present</div>
+      <div>
+        <p class="timeline-role">Supply Chain Analyst</p>
+        <p class="timeline-company">Company Name, Christchurch NZ</p>
+        <p class="timeline-desc">Managed inventory planning for 3 product lines, improved forecast accuracy by 18%, and implemented automated reporting that saved 6 hours/week of manual work.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-date">Jul 2021 — Dec 2022</div>
+      <div>
+        <p class="timeline-role">IS Support & Systems Coordinator</p>
+        <p class="timeline-company">Previous Company, Christchurch NZ</p>
+        <p class="timeline-desc">Supported ERP onboarding for 3 departments, documented business processes, and built internal SQL queries for operational reporting.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-date">2018 — 2021</div>
+      <div>
+        <p class="timeline-role">Bachelor of Information Systems &amp; Supply Chain</p>
+        <p class="timeline-company">Your University, New Zealand</p>
+        <p class="timeline-desc">Graduated with [Grade]. Major projects in ERP systems, logistics optimisation, and business process management.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GITHUB STRIP -->
+<div id="github">
+  <div class="github-text">
+    <p class="section-tag">Open Source</p>
+    <h2 class="section-title">See My Code<br/>on GitHub</h2>
+    <p class="github-desc">All projects, scripts, and tools are version-controlled and publicly available. Commit history shows real, ongoing work.</p>
+  </div>
+  <a href="https://github.com/yourusername" target="_blank" class="github-link">
+    ⬡ View GitHub Profile
+  </a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-tag fade-up">Let's Connect</p>
+  <h2 class="section-title fade-up">Get in Touch</h2>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <p>Open to graduate roles, internships, and consulting projects in supply chain analytics, IS, and operations. Based in Christchurch, NZ — open to remote.</p>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link">
+          <span class="cl-icon">💼</span> linkedin.com/in/yourprofile
+        </a>
+        <a href="https://github.com/yourusername" target="_blank" class="contact-link">
+          <span class="cl-icon">⬡</span> github.com/yourusername
+        </a>
+        <a href="mailto:you@email.com" class="contact-link">
+          <span class="cl-icon">✉</span> you@email.com
+        </a>
+      </div>
+    </div>
+    <div class="contact-form fade-up" style="transition-delay:0.1s">
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Your Email" />
+      <textarea placeholder="Your message…"></textarea>
+      <a href="mailto:you@email.com" class="btn btn-filled" style="text-align:center;">Send Message →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Your Name. All rights reserved.</span>
+  <span>Built with HTML · Hosted on GitHub Pages</span>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
